@@ -5,56 +5,58 @@ import { useState } from "react";
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000";
 
 interface ReviewResult {
-  review_id: string;
-  status: string;
-  contract_type: string;
-  clauses_count: number;
-  risk_summary: string;
-  overall_risk_level: string;
-  overall_compliance: string;
-  suggestions_count: number;
-  needs_human_review: boolean;
+review_id: string;
+status: string;
+language: string;
+code_units_count: number;
+issue_summary: string;
+overall_severity: string;
+overall_compliance: string;
+suggestions_count: number;
+needs_human_review: boolean;
 }
 
 interface DetailedResult {
-  review_id: string;
+review_id: string;
+status: string;
+language: string;
+code_units: Array<{ id: string; name: string; content: string; category: string }>;
+issue_findings: Array<{
+  unit_id: string;
+  severity: string;
+  issue_type: string;
+  description: string;
+  fix_hint: string;
+}>;
+issue_summary: string;
+overall_severity: string;
+standard_findings: Array<{
+  unit_id: string;
   status: string;
-  contract_type: string;
-  clauses: Array<{ id: string; title: string; content: string; category: string }>;
-  risk_findings: Array<{
-    clause_id: string;
-    risk_level: string;
-    risk_type: string;
-    description: string;
-    rationale: string;
-  }>;
-  risk_summary: string;
-  overall_risk_level: string;
-  compliance_findings: Array<{
-    clause_id: string;
-    status: string;
-    regulation: string;
-    issue: string;
-    recommendation: string;
-  }>;
-  missing_clauses: string[];
-  overall_compliance: string;
-  suggestions: Array<{
-    clause_id: string;
-    original_text: string;
-    suggested_text: string;
-    reason: string;
-    priority: string;
-  }>;
-  version_diff: string;
-  needs_human_review: boolean;
-  errors: string[];
+  standard: string;
+  issue: string;
+  recommendation: string;
+}>;
+missing_standards: string[];
+overall_compliance: string;
+suggestions: Array<{
+  unit_id: string;
+  original_code: string;
+  suggested_code: string;
+  reason: string;
+  priority: string;
+}>;
+version_diff: string;
+needs_human_review: boolean;
+errors: string[];
 }
 
-const RISK_COLORS: Record<string, string> = {
+const SEVERITY_COLORS: Record<string, string> = {
+  critical: "bg-red-100 text-red-800 border-red-300",
   high: "bg-red-100 text-red-800 border-red-300",
   medium: "bg-yellow-100 text-yellow-800 border-yellow-300",
   low: "bg-blue-100 text-blue-800 border-blue-300",
+  info: "bg-gray-100 text-gray-800 border-gray-300",
   none: "bg-green-100 text-green-800 border-green-300",
 };
 
@@ -65,15 +67,15 @@ const COMPLIANCE_COLORS: Record<string, string> = {
 };
 
 export default function Home() {
-  const [contractText, setContractText] = useState("");
+  const [codeText, setCodeText] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ReviewResult | null>(null);
   const [detail, setDetail] = useState<DetailedResult | null>(null);
-  const [activeTab, setActiveTab] = useState("clauses");
+  const [activeTab, setActiveTab] = useState("code_units");
   const [feedbackStatus, setFeedbackStatus] = useState("");
 
   const handleSubmit = async () => {
-    if (!contractText.trim()) return;
+    if (!codeText.trim()) return;
     setLoading(true);
     setResult(null);
     setDetail(null);
@@ -81,7 +83,7 @@ export default function Home() {
       const resp = await fetch(`${API_BASE}/api/v1/review`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: contractText, with_human_review: true }),
+        body: JSON.stringify({ text: codeText, with_human_review: true }),
       });
       const data = await resp.json();
       setResult(data);
@@ -119,10 +121,10 @@ export default function Home() {
       <header className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 py-4">
           <h1 className="text-2xl font-bold text-gray-900">
-            多Agent智能合同审查系统
+            多Agent智能代码审查系统
           </h1>
           <p className="text-sm text-gray-500 mt-1">
-            条款提取 → 风险识别 → 合规检查 → 修改建议
+            结构提取 → 问题检测 → 规范检查 → 重构建议
           </p>
         </div>
       </header>
@@ -132,20 +134,20 @@ export default function Home() {
           {/* 左侧：输入区域 */}
           <div>
             <div className="bg-white rounded-lg shadow p-6">
-              <h2 className="text-lg font-semibold mb-4">合同文本输入</h2>
+              <h2 className="text-lg font-semibold mb-4">代码输入</h2>
               <textarea
                 className="w-full h-96 border rounded-lg p-4 text-sm font-mono resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                placeholder="请粘贴合同文本内容..."
-                value={contractText}
-                onChange={(e) => setContractText(e.target.value)}
+                placeholder="请粘贴代码内容..."
+                value={codeText}
+                onChange={(e) => setCodeText(e.target.value)}
               />
               <div className="mt-4 flex items-center justify-between">
                 <span className="text-sm text-gray-500">
-                  {contractText.length} 字符
+                  {codeText.length} 字符
                 </span>
                 <button
                   onClick={handleSubmit}
-                  disabled={loading || !contractText.trim()}
+                  disabled={loading || !codeText.trim()}
                   className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
                 >
                   {loading ? "审查中..." : "开始审查"}
@@ -160,10 +162,10 @@ export default function Home() {
               <div className="bg-white rounded-lg shadow p-12 text-center">
                 <div className="animate-spin w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full mx-auto" />
                 <p className="mt-4 text-gray-600">
-                  多Agent流水线正在审查合同...
+                  多Agent流水线正在审查代码...
                 </p>
                 <p className="text-sm text-gray-400 mt-2">
-                  条款提取 → 风险识别 → 合规检查 → 修改建议
+                  结构提取 → 问题检测 → 规范检查 → 重构建议
                 </p>
               </div>
             )}
@@ -176,28 +178,28 @@ export default function Home() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="text-center p-3 bg-gray-50 rounded">
                       <div className="text-2xl font-bold text-blue-600">
-                        {result.clauses_count}
+                        {result.code_units_count}
                       </div>
-                      <div className="text-sm text-gray-500">识别条款</div>
+                      <div className="text-sm text-gray-500">代码单元</div>
                     </div>
                     <div className="text-center p-3 bg-gray-50 rounded">
                       <div className="text-2xl font-bold text-orange-600">
                         {result.suggestions_count}
                       </div>
-                      <div className="text-sm text-gray-500">修改建议</div>
+                      <div className="text-sm text-gray-500">重构建议</div>
                     </div>
                     <div
-                      className={`text-center p-3 rounded border ${RISK_COLORS[result.overall_risk_level] || ""}`}
+                      className={`text-center p-3 rounded border ${SEVERITY_COLORS[result.overall_severity] || ""}`}
                     >
-                      <div className="text-sm font-semibold">风险等级</div>
+                      <div className="text-sm font-semibold">严重等级</div>
                       <div className="text-lg font-bold uppercase">
-                        {result.overall_risk_level}
+                        {result.overall_severity}
                       </div>
                     </div>
                     <div
                       className={`text-center p-3 rounded ${COMPLIANCE_COLORS[result.overall_compliance] || ""}`}
                     >
-                      <div className="text-sm font-semibold">合规状态</div>
+                      <div className="text-sm font-semibold">规范状态</div>
                       <div className="text-lg font-bold">
                         {result.overall_compliance === "compliant"
                           ? "合规"
@@ -208,7 +210,7 @@ export default function Home() {
                     </div>
                   </div>
                   <p className="mt-4 text-sm text-gray-600">
-                    {result.risk_summary}
+                    {result.issue_summary}
                   </p>
                 </div>
 
@@ -219,7 +221,7 @@ export default function Home() {
                       需要人工审核
                     </h3>
                     <p className="text-sm text-amber-700 mt-1">
-                      检测到高风险条款，请人工审核后决定。
+                      检测到高严重性问题，请人工审核后决定。
                     </p>
                     <div className="mt-3 flex gap-3">
                       <button
@@ -249,7 +251,7 @@ export default function Home() {
                 {detail && (
                   <div className="bg-white rounded-lg shadow">
                     <div className="border-b flex">
-                      {["clauses", "risks", "compliance", "suggestions"].map(
+                      {["code_units", "issues", "standards", "suggestions"].map(
                         (tab) => (
                           <button
                             key={tab}
@@ -260,12 +262,12 @@ export default function Home() {
                                 : "border-transparent text-gray-500 hover:text-gray-700"
                             }`}
                           >
-                            {tab === "clauses"
-                              ? "条款"
-                              : tab === "risks"
-                                ? "风险"
-                                : tab === "compliance"
-                                  ? "合规"
+                            {tab === "code_units"
+                              ? "代码单元"
+                              : tab === "issues"
+                                ? "问题"
+                                : tab === "standards"
+                                  ? "规范"
                                   : "建议"}
                           </button>
                         )
@@ -273,12 +275,12 @@ export default function Home() {
                     </div>
 
                     <div className="p-4 max-h-96 overflow-y-auto">
-                      {activeTab === "clauses" &&
-                        detail.clauses.map((c, i) => (
+                      {activeTab === "code_units" &&
+                        detail.code_units.map((c, i) => (
                           <div key={i} className="mb-3 p-3 bg-gray-50 rounded">
                             <div className="flex justify-between items-center">
                               <span className="font-medium text-sm">
-                                {c.title}
+                                {c.name}
                               </span>
                               <span className="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded">
                                 {c.category}
@@ -290,51 +292,51 @@ export default function Home() {
                           </div>
                         ))}
 
-                      {activeTab === "risks" &&
-                        detail.risk_findings.map((r, i) => (
+                      {activeTab === "issues" &&
+                        detail.issue_findings.map((r, i) => (
                           <div
                             key={i}
-                            className={`mb-3 p-3 rounded border ${RISK_COLORS[r.risk_level] || ""}`}
+                            className={`mb-3 p-3 rounded border ${SEVERITY_COLORS[r.severity] || ""}`}
                           >
                             <div className="flex justify-between">
                               <span className="font-medium text-sm">
-                                {r.risk_type}
+                                {r.issue_type}
                               </span>
                               <span className="text-xs font-bold uppercase">
-                                {r.risk_level}
+                                {r.severity}
                               </span>
                             </div>
                             <p className="text-sm mt-1">{r.description}</p>
-                            {r.rationale && (
+                            {r.fix_hint && (
                               <p className="text-xs mt-1 opacity-75">
-                                依据: {r.rationale}
+                                修复建议: {r.fix_hint}
                               </p>
                             )}
                           </div>
                         ))}
 
-                      {activeTab === "compliance" && (
+                      {activeTab === "standards" && (
                         <>
-                          {detail.missing_clauses.length > 0 && (
+                          {detail.missing_standards.length > 0 && (
                             <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded">
                               <p className="font-medium text-red-800 text-sm">
-                                缺失条款:
+                                缺失规范:
                               </p>
                               <ul className="list-disc list-inside text-sm text-red-700">
-                                {detail.missing_clauses.map((m, i) => (
+                                {detail.missing_standards.map((m, i) => (
                                   <li key={i}>{m}</li>
                                 ))}
                               </ul>
                             </div>
                           )}
-                          {detail.compliance_findings.map((f, i) => (
+                          {detail.standard_findings.map((f, i) => (
                             <div
                               key={i}
                               className={`mb-3 p-3 rounded ${COMPLIANCE_COLORS[f.status] || ""}`}
                             >
                               <p className="font-medium text-sm">{f.issue}</p>
                               <p className="text-xs mt-1">
-                                法规: {f.regulation}
+                                规范: {f.standard}
                               </p>
                               {f.recommendation && (
                                 <p className="text-xs mt-1">
@@ -357,20 +359,20 @@ export default function Home() {
                                 {s.reason}
                               </span>
                               <span
-                                className={`text-xs px-2 py-1 rounded ${RISK_COLORS[s.priority] || ""}`}
+                                className={`text-xs px-2 py-1 rounded ${SEVERITY_COLORS[s.priority] || ""}`}
                               >
                                 {s.priority}
                               </span>
                             </div>
-                            {s.original_text && (
+                            {s.original_code && (
                               <div className="mt-2 text-sm">
                                 <span className="text-red-600 line-through">
-                                  {s.original_text}
+                                  {s.original_code}
                                 </span>
                               </div>
                             )}
                             <div className="mt-1 text-sm text-green-700">
-                              {s.suggested_text}
+                              {s.suggested_code}
                             </div>
                           </div>
                         ))}

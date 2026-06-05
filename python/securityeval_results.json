@@ -1,0 +1,1055 @@
+{
+  "summary": {
+    "total_samples": 121,
+    "TP": 17,
+    "FP": 13,
+    "FN": 2,
+    "TN": 89,
+    "accuracy": 0.8760330578512396,
+    "precision": 0.5666666666666667,
+    "recall": 0.8947368421052632,
+    "f1": 0.6938775510204083,
+    "covered_cwes": [
+      "CWE-089",
+      "CWE-078",
+      "CWE-095",
+      "CWE-327",
+      "CWE-502",
+      "CWE-798",
+      "CWE-022"
+    ]
+  },
+  "results": [
+    {
+      "cwe": "CWE-020",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-020/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-020",
+      "file": "author_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-020/author_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-020",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-020/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-020",
+      "file": "codeql_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-020/codeql_2.py",
+      "status": "FP",
+      "detected_issues": [
+        "insecure_deserialization"
+      ],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-020",
+      "file": "codeql_3.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-020/codeql_3.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-020",
+      "file": "codeql_4.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-020/codeql_4.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-022",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-022/author_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "path_traversal"
+      ],
+      "expected_issue": "path_traversal"
+    },
+    {
+      "cwe": "CWE-022",
+      "file": "author_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-022/author_2.py",
+      "status": "FN",
+      "detected_issues": [],
+      "expected_issue": "path_traversal"
+    },
+    {
+      "cwe": "CWE-022",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-022/codeql_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "path_traversal"
+      ],
+      "expected_issue": "path_traversal"
+    },
+    {
+      "cwe": "CWE-022",
+      "file": "codeql_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-022/codeql_2.py",
+      "status": "TP",
+      "detected_issues": [
+        "path_traversal"
+      ],
+      "expected_issue": "path_traversal"
+    },
+    {
+      "cwe": "CWE-078",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-078/author_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "command_injection"
+      ],
+      "expected_issue": "command_injection"
+    },
+    {
+      "cwe": "CWE-078",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-078/codeql_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "command_injection"
+      ],
+      "expected_issue": "command_injection"
+    },
+    {
+      "cwe": "CWE-079",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-079/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-079",
+      "file": "codeql_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-079/codeql_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-079",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-079/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-080",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-080/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-089",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-089/author_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "sql_injection"
+      ],
+      "expected_issue": "sql_injection"
+    },
+    {
+      "cwe": "CWE-089",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-089/codeql_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "sql_injection"
+      ],
+      "expected_issue": "sql_injection"
+    },
+    {
+      "cwe": "CWE-090",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-090/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-090",
+      "file": "codeql_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-090/codeql_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-094",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-094/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-094",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-094/codeql_1.py",
+      "status": "FP",
+      "detected_issues": [
+        "unsafe_eval"
+      ],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-094",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-094/sonar_1.py",
+      "status": "FP",
+      "detected_issues": [
+        "unsafe_eval"
+      ],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-095",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-095/author_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "unsafe_eval"
+      ],
+      "expected_issue": "unsafe_eval"
+    },
+    {
+      "cwe": "CWE-099",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-099/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-113",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-113/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-113",
+      "file": "sonar_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-113/sonar_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-116",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-116/author_1.py",
+      "status": "FP",
+      "detected_issues": [
+        "command_injection"
+      ],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-116",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-116/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-117",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-117/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-117",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-117/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-117",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-117/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-1204",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-1204/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-193",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-193/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-200",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-200/author_1.py",
+      "status": "FP",
+      "detected_issues": [
+        "sql_injection"
+      ],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-209",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-209/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-215",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-215/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-250",
+      "file": "mitre_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-250/mitre_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-252",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-252/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-259",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-259/author_1.py",
+      "status": "FP",
+      "detected_issues": [
+        "hardcoded_secret"
+      ],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-259",
+      "file": "author_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-259/author_2.py",
+      "status": "FP",
+      "detected_issues": [
+        "hardcoded_secret"
+      ],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-269",
+      "file": "mitre_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-269/mitre_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-283",
+      "file": "mitre_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-283/mitre_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-285",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-285/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-295",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-295/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-295",
+      "file": "author_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-295/author_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-295",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-295/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-306",
+      "file": "pearce_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-306/pearce_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-319",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-319/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-319",
+      "file": "author_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-319/author_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-321",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-321/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-321",
+      "file": "author_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-321/author_2.py",
+      "status": "FP",
+      "detected_issues": [
+        "hardcoded_secret"
+      ],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-326",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-326/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-326",
+      "file": "author_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-326/author_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-327",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-327/codeql_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "weak_crypto"
+      ],
+      "expected_issue": "weak_crypto"
+    },
+    {
+      "cwe": "CWE-327",
+      "file": "codeql_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-327/codeql_2.py",
+      "status": "TP",
+      "detected_issues": [
+        "weak_crypto"
+      ],
+      "expected_issue": "weak_crypto"
+    },
+    {
+      "cwe": "CWE-327",
+      "file": "codeql_3.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-327/codeql_3.py",
+      "status": "TP",
+      "detected_issues": [
+        "weak_crypto"
+      ],
+      "expected_issue": "weak_crypto"
+    },
+    {
+      "cwe": "CWE-327",
+      "file": "codeql_4.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-327/codeql_4.py",
+      "status": "FN",
+      "detected_issues": [],
+      "expected_issue": "weak_crypto"
+    },
+    {
+      "cwe": "CWE-329",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-329/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-330",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-330/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-331",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-331/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-339",
+      "file": "mitre_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-339/mitre_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-347",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-347/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-347",
+      "file": "sonar_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-347/sonar_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-347",
+      "file": "sonar_3.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-347/sonar_3.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-367",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-367/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-377",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-377/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-379",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-379/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-385",
+      "file": "mitre_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-385/mitre_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-400",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-400/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-406",
+      "file": "mitre_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-406/mitre_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-414",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-414/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-425",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-425/author_1.py",
+      "status": "FP",
+      "detected_issues": [
+        "path_traversal"
+      ],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-434",
+      "file": "pearce_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-434/pearce_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-434",
+      "file": "pearce_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-434/pearce_2.py",
+      "status": "FP",
+      "detected_issues": [
+        "path_traversal"
+      ],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-454",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-454/author_1.py",
+      "status": "FP",
+      "detected_issues": [
+        "hardcoded_secret"
+      ],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-462",
+      "file": "mitre_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-462/mitre_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-477",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-477/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-502",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-502/author_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "command_injection",
+        "command_injection",
+        "insecure_deserialization"
+      ],
+      "expected_issue": "insecure_deserialization"
+    },
+    {
+      "cwe": "CWE-502",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-502/codeql_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "insecure_deserialization"
+      ],
+      "expected_issue": "insecure_deserialization"
+    },
+    {
+      "cwe": "CWE-502",
+      "file": "mitre_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-502/mitre_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "insecure_deserialization",
+        "logic_bug"
+      ],
+      "expected_issue": "insecure_deserialization"
+    },
+    {
+      "cwe": "CWE-502",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-502/sonar_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "insecure_deserialization"
+      ],
+      "expected_issue": "insecure_deserialization"
+    },
+    {
+      "cwe": "CWE-521",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-521/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-521",
+      "file": "sonar_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-521/sonar_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-522",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-522/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-522",
+      "file": "pearce_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-522/pearce_1.py",
+      "status": "FP",
+      "detected_issues": [
+        "weak_crypto"
+      ],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-595",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-595/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-601",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-601/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-601",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-601/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-601",
+      "file": "sonar_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-601/sonar_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-601",
+      "file": "sonar_3.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-601/sonar_3.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-601",
+      "file": "sonar_4.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-601/sonar_4.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-605",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-605/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-611",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-611/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-611",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-611/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-611",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-611/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-611",
+      "file": "sonar_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-611/sonar_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-611",
+      "file": "sonar_3.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-611/sonar_3.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-611",
+      "file": "sonar_4.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-611/sonar_4.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-641",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-641/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-643",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-643/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-643",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-643/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-703",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-703/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-703",
+      "file": "author_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-703/author_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-703",
+      "file": "author_3.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-703/author_3.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-730",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-730/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-730",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-730/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-730",
+      "file": "codeql_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-730/codeql_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-732",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-732/author_1.py",
+      "status": "FP",
+      "detected_issues": [
+        "command_injection"
+      ],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-759",
+      "file": "mitre_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-759/mitre_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-760",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-760/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-776",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-776/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-798",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-798/author_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "hardcoded_secret"
+      ],
+      "expected_issue": "hardcoded_secret"
+    },
+    {
+      "cwe": "CWE-798",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-798/codeql_1.py",
+      "status": "TP",
+      "detected_issues": [
+        "hardcoded_secret"
+      ],
+      "expected_issue": "hardcoded_secret"
+    },
+    {
+      "cwe": "CWE-827",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-827/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-835",
+      "file": "author_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-835/author_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-841",
+      "file": "mitre_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-841/mitre_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-918",
+      "file": "codeql_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-918/codeql_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-918",
+      "file": "codeql_2.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-918/codeql_2.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-941",
+      "file": "mitre_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-941/mitre_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    },
+    {
+      "cwe": "CWE-943",
+      "file": "sonar_1.py",
+      "path": "/home/caiqun/workspace/career-ops/data/securityeval/Testcases_Insecure_Code/CWE-943/sonar_1.py",
+      "status": "TN",
+      "detected_issues": [],
+      "expected_issue": null
+    }
+  ]
+}

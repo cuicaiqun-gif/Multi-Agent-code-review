@@ -17,31 +17,13 @@ from langgraph.graph.message import add_messages
 
 # ── 枚举类型 ──────────────────────────────────────────────────
 
-class RiskLevel(str, Enum):
-    HIGH = "high"
-    MEDIUM = "medium"
-    LOW = "low"
-    NONE = "none"
-
-
 class ComplianceStatus(str, Enum):
     COMPLIANT = "compliant"
     NON_COMPLIANT = "non_compliant"
     NEEDS_REVIEW = "needs_review"
-
-
-class ClauseCategory(str, Enum):
-    PAYMENT = "payment"
-    LIABILITY = "liability"
-    CONFIDENTIALITY = "confidentiality"
-    TERMINATION = "termination"
-    INTELLECTUAL_PROPERTY = "intellectual_property"
-    DISPUTE_RESOLUTION = "dispute_resolution"
-    FORCE_MAJEURE = "force_majeure"
-    WARRANTY = "warranty"
-    INDEMNIFICATION = "indemnification"
-    GOVERNING_LAW = "governing_law"
-    OTHER = "other"
+    PASS = "pass"
+    FAIL = "fail"
+    WARNING = "warning"
 
 
 class ReviewStatus(str, Enum):
@@ -53,71 +35,98 @@ class ReviewStatus(str, Enum):
     COMPLETED = "completed"
 
 
+# ── 代码审查相关枚举 ──────────────────────────────────────────────
+
+class CodeUnitCategory(str, Enum):
+    FUNCTION = "function"
+    METHOD = "method"
+    CLASS = "class"
+    IMPORT = "import"
+    VARIABLE = "variable"
+    MODULE = "module"
+    OTHER = "other"
+
+
+class IssueSeverity(str, Enum):
+    CRITICAL = "critical"
+    HIGH = "high"
+    MEDIUM = "medium"
+    LOW = "low"
+    INFO = "info"
+    NONE = "none"
+
+
 # ── 数据模型 ──────────────────────────────────────────────────
-
-class ContractEntity(BaseModel):
-    """合同中识别出的实体"""
-    entity_type: str = Field(description="实体类型：party_a, party_b, amount, date, subject")
-    value: str = Field(description="实体值")
-    location: str = Field(default="", description="在文档中的位置")
-
-
-class Clause(BaseModel):
-    """结构化条款"""
-    id: str = Field(default_factory=lambda: str(uuid.uuid4())[:8])
-    title: str = Field(description="条款标题")
-    content: str = Field(description="条款内容")
-    category: ClauseCategory = Field(default=ClauseCategory.OTHER)
-    section_number: str = Field(default="", description="章节编号")
-    entities: list[ContractEntity] = Field(default_factory=list)
-
-
-class RiskFinding(BaseModel):
-    """风险发现"""
-    clause_id: str = Field(description="关联的条款ID")
-    risk_level: RiskLevel = Field(description="风险等级")
-    risk_type: str = Field(description="风险类型")
-    description: str = Field(description="风险描述")
-    buyer_impact: str = Field(default="", description="对买方的影响")
-    seller_impact: str = Field(default="", description="对卖方的影响")
-    rationale: str = Field(default="", description="判断依据")
-
-
-class ComplianceFinding(BaseModel):
-    """合规发现"""
-    clause_id: str = Field(description="关联的条款ID")
-    status: ComplianceStatus = Field(description="合规状态")
-    regulation: str = Field(description="相关法规")
-    issue: str = Field(description="合规问题描述")
-    recommendation: str = Field(default="", description="改进建议")
-
-
-class Suggestion(BaseModel):
-    """修改建议"""
-    clause_id: str = Field(description="关联的条款ID")
-    original_text: str = Field(description="原始文本")
-    suggested_text: str = Field(description="建议修改后的文本")
-    reason: str = Field(description="修改原因")
-    priority: RiskLevel = Field(description="优先级")
-
 
 class HumanFeedback(BaseModel):
     """人工反馈"""
     reviewer: str = Field(description="审核人")
     decision: str = Field(description="决定：approve/reject/modify")
     comments: str = Field(default="", description="审核意见")
-    modified_suggestions: list[Suggestion] = Field(default_factory=list)
+    modified_suggestions: list = Field(default_factory=list)
     timestamp: datetime = Field(default_factory=datetime.now)
 
 
-# ── LangGraph 流水线状态 ──────────────────────────────────────
+# ── 代码审查数据模型 ──────────────────────────────────────────────
 
-class ContractReviewState(BaseModel):
+class CodeEntity(BaseModel):
+    """代码中识别出的实体（函数名、类名、变量、API密钥、URL等）"""
+    entity_type: str = Field(description="实体类型：function_name, class_name, variable, api_key, url, etc.")
+    value: str = Field(description="实体值")
+    location: str = Field(default="", description="在代码中的位置")
+
+
+class CodeUnit(BaseModel):
+    """代码单元（函数、类、导入等）"""
+    id: str = Field(default_factory=lambda: str(uuid.uuid4())[:8])
+    name: str = Field(description="单元名称")
+    content: str = Field(description="单元内容")
+    category: CodeUnitCategory = Field(default=CodeUnitCategory.OTHER)
+    language: str = Field(default="", description="编程语言")
+    line_start: int = Field(default=0)
+    line_end: int = Field(default=0)
+    complexity: int = Field(default=0, description="圈复杂度")
+    metadata: dict = Field(default_factory=dict)
+    entities: list[CodeEntity] = Field(default_factory=list)
+
+
+class IssueFinding(BaseModel):
+    """问题发现"""
+    unit_id: str = Field(description="关联的代码单元ID")
+    severity: IssueSeverity = Field(description="严重等级")
+    issue_type: str = Field(description="问题类型")
+    description: str = Field(description="问题描述")
+    impact: str = Field(default="", description="影响范围")
+    fix_hint: str = Field(default="", description="修复建议")
+    cwe_id: str = Field(default="", description="CWE编号")
+    line_number: int = Field(default=0)
+
+
+class StandardFinding(BaseModel):
+    """规范检查发现"""
+    unit_id: str = Field(description="关联的代码单元ID")
+    status: ComplianceStatus = Field(description="合规状态")
+    standard: str = Field(description="相关规范名称")
+    issue: str = Field(description="规范问题描述")
+    recommendation: str = Field(default="", description="改进建议")
+    line_number: int = Field(default=0)
+
+
+class RefactorSuggestion(BaseModel):
+    """重构建议"""
+    unit_id: str = Field(description="关联的代码单元ID")
+    original_code: str = Field(description="原始代码")
+    suggested_code: str = Field(description="建议的代码")
+    reason: str = Field(description="重构原因")
+    priority: IssueSeverity = Field(description="优先级")
+    diff: str = Field(default="", description="统一diff格式")
+
+
+# ── 代码审查流水线状态 ────────────────────────────────────────────
+
+class CodeReviewState(BaseModel):
     """
-    LangGraph流水线的共享状态。
-
-    所有Agent读写此状态对象，LangGraph负责状态的传递、
-    checkpoint保存和interrupt/resume机制。
+    LangGraph流水线的共享状态（用于代码审查）。
     """
     # 基础信息
     review_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
@@ -125,26 +134,24 @@ class ContractReviewState(BaseModel):
     created_at: datetime = Field(default_factory=datetime.now)
 
     # 输入
-    document_path: str = Field(default="", description="合同文档路径")
-    raw_text: str = Field(default="", description="合同原始文本")
+    raw_code: str = Field(default="", description="原始代码文本")
+    language: str = Field(default="", description="编程语言")
 
-    # Agent 1: 条款提取结果
-    clauses: list[Clause] = Field(default_factory=list)
-    entities: list[ContractEntity] = Field(default_factory=list)
-    contract_type: str = Field(default="", description="合同类型")
+    # Agent 1: 结构提取结果
+    code_units: list[CodeUnit] = Field(default_factory=list)
 
-    # Agent 2: 风险识别结果
-    risk_findings: list[RiskFinding] = Field(default_factory=list)
-    overall_risk_level: RiskLevel = Field(default=RiskLevel.NONE)
-    risk_summary: str = Field(default="")
+    # Agent 2: 问题检测结果
+    issue_findings: list[IssueFinding] = Field(default_factory=list)
+    overall_severity: IssueSeverity = Field(default=IssueSeverity.NONE)
+    issue_summary: str = Field(default="")
 
-    # Agent 3: 合规检查结果
-    compliance_findings: list[ComplianceFinding] = Field(default_factory=list)
+    # Agent 3: 规范检查结果
+    standard_findings: list[StandardFinding] = Field(default_factory=list)
     overall_compliance: ComplianceStatus = Field(default=ComplianceStatus.NEEDS_REVIEW)
-    missing_clauses: list[str] = Field(default_factory=list)
+    missing_standards: list[str] = Field(default_factory=list)
 
-    # Agent 4: 修改建议
-    suggestions: list[Suggestion] = Field(default_factory=list)
+    # Agent 4: 重构建议
+    suggestions: list[RefactorSuggestion] = Field(default_factory=list)
     version_diff: str = Field(default="", description="版本对比结果")
 
     # 人机协同

@@ -26,10 +26,27 @@ class Settings:
     PROJECT_ROOT: Path = Path(__file__).parent.parent
     RULES_DIR: Path = PROJECT_ROOT / "src" / "rules" / "definitions"
 
-    # LLM参数 — 合同审查场景需要低温度保证输出稳定性
+    # LLM参数 — 代码审查场景需要低温度保证输出稳定性
     LLM_TEMPERATURE: float = 0.1
     LLM_MAX_TOKENS: int = 4096
     LLM_MODEL: str = os.getenv("LLM_MODEL", "MiniMax-M2.7")
+
+    # Redis / Celery
+    REDIS_URL: str = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+    CELERY_BROKER_URL: str = os.getenv("CELERY_BROKER_URL", REDIS_URL)
+    CELERY_RESULT_BACKEND: str = os.getenv("CELERY_RESULT_BACKEND", REDIS_URL)
+
+    # Langfuse 可观测性
+    LANGFUSE_PUBLIC_KEY: str = os.getenv("LANGFUSE_PUBLIC_KEY", "")
+    LANGFUSE_SECRET_KEY: str = os.getenv("LANGFUSE_SECRET_KEY", "")
+    LANGFUSE_HOST: str = os.getenv("LANGFUSE_HOST", "http://localhost:3000")
+    LANGFUSE_ENABLED: bool = os.getenv("LANGFUSE_ENABLED", "false").lower() == "true"
+
+    # GitHub Webhook / PR 集成
+    GITHUB_WEBHOOK_SECRET: str = os.getenv("GITHUB_WEBHOOK_SECRET", "")
+    GITHUB_APP_ID: str = os.getenv("GITHUB_APP_ID", "")
+    GITHUB_PRIVATE_KEY: str = os.getenv("GITHUB_PRIVATE_KEY", "")
+    GITHUB_TOKEN: str = os.getenv("GITHUB_TOKEN", "")
 
 
 settings = Settings()

@@ -9,27 +9,91 @@ build/
 .venv/
 venv/
 env/
+ENV/
+env.bak/
+venv.bak/
+*.so
+.Python
+develop-eggs/
+downloads/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+.python-version
 
 # Java
 target/
 *.class
 *.jar
 *.war
+*.ear
 .mvn/
 !.mvn/wrapper/maven-wrapper.jar
+**/mvnw
+**/mvnw.cmd
+**/.mvnd/
+**/gradle/
+**/gradlew
+**/gradlew.bat
+**/gradle-app.setting
+**/build/
+**/out/
 
 # Go
 golang/bin/
 golang/vendor/
+**/*.exe
+**/*.exe~
+**/*.dll
+**/*.so
+**/*.dylib
+**/debug/
+**/dist/
 
 # Node.js
 node_modules/
+.npm
 .next/
 out/
+.nuxt/
+dist/
+.cache/
+.yarn/
+.yarnrc.yml
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+.yarn/cache/
+.yarn/versions/
 
 # Environment
 .env
 .env.local
+.env.development.local
+.env.test.local
+.env.production.local
 .env.*.local
 
 # IDE
@@ -39,20 +103,77 @@ out/
 *.swo
 *~
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.sublime-*
+*.code-workspace
 
 # Docker
 docker-compose.override.yml
+docker-compose.*.yml
+.dockerignore
 
 # Logs
 *.log
 logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+*.pid
+*.seed
+*.pid.lock
 
 # Test
 .coverage
 htmlcov/
 .pytest_cache/
+junit.xml
+test-results/
+reports/
+*.junit.xml
 
 # Vector DB
 *.faiss
 *.index
 chroma_data/
+qdrant_data/
+weaviate_data/
+milvus_data/
+pinecone_data/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+*.temp
+
+# OS
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*~
+#*
+.#*
+*#
+
+# Documentation
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+# Security
+secrets.yml
+credentials.yml
+*.pem
+*.key
+*.crt
+*.csr

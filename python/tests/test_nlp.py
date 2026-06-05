@@ -1,84 +1,98 @@
-"""法律NLP模块单元测试 — 无需LLM API Key即可运行。"""
+"""代码NLP模块单元测试 — 无需LLM API Key即可运行。"""
 
-from src.nlp.legal_nlp import (
-    classify_clause,
+from src.nlp.code_nlp import (
+    classify_code_unit,
     extract_entities,
-    text_similarity,
-    find_similar_clauses,
-    clean_legal_text,
-    split_sentences,
+    code_similarity,
+    find_similar_units,
+    clean_code_text,
+    split_code_blocks,
 )
 
 
-class TestClauseClassification:
-    def test_payment_clause(self):
-        category, confidence = classify_clause("甲方应在收到发票后30日内支付货款。")
-        assert category == "payment"
+class TestCodeClassification:
+    def test_function_classification(self):
+        category, confidence = classify_code_unit("def process_input(user_input):\n    return user_input")
+        assert category == "function"
         assert confidence > 0
 
-    def test_confidentiality_clause(self):
-        category, _ = classify_clause("双方应对商业秘密承担保密义务。")
-        assert category == "confidentiality"
+    def test_class_classification(self):
+        category, _ = classify_code_unit("class UserService:\n    pass")
+        assert category == "class"
 
-    def test_dispute_clause(self):
-        category, _ = classify_clause("争议由北京仲裁委员会仲裁解决。")
-        assert category == "dispute_resolution"
+    def test_import_classification(self):
+        category, _ = classify_code_unit("import os\nimport sys")
+        assert category == "import"
 
-    def test_unknown_clause(self):
-        category, _ = classify_clause("今天天气很好。")
-        assert category == "other"
+    def test_security_classification(self):
+        category, _ = classify_code_unit("password = 'secret123'")
+        assert category == "security"
+
+    def test_unknown_classification(self):
+        category, _ = classify_code_unit("# this is a comment")
+        assert category in ["other", "function"]
 
 
 class TestEntityExtraction:
-    def test_extract_party_a(self):
-        entities = extract_entities("甲方：北京科技有限公司")
+    def test_extract_function_name(self):
+        entities = extract_entities("def process_user_input(user_input):")
         types = [e.label for e in entities]
-        assert "party_a" in types
+        assert "function_name" in types
 
-    def test_extract_amount(self):
-        entities = extract_entities("合同金额为人民币500,000元整。")
+    def test_extract_class_name(self):
+        entities = extract_entities("class MyClass:")
         types = [e.label for e in entities]
-        assert "amount" in types
+        assert "class_name" in types
 
-    def test_extract_date(self):
-        entities = extract_entities("签订日期：2026年4月1日")
+    def test_extract_api_key(self):
+        entities = extract_entities("api_key = 'sk-live-abc123def456'")
         types = [e.label for e in entities]
-        assert "date" in types
+        assert "api_key" in types
+
+    def test_extract_url(self):
+        entities = extract_entities("url = 'https://api.example.com'")
+        types = [e.label for e in entities]
+        assert "url" in types
 
 
-class TestTextSimilarity:
+class TestCodeSimilarity:
     def test_identical_texts(self):
-        assert text_similarity("你好世界", "你好世界") == 1.0
+        assert code_similarity("def hello():\n    pass", "def hello():\n    pass") == 1.0
 
     def test_different_texts(self):
-        score = text_similarity("合同付款条款", "天气预报信息")
+        score = code_similarity("def hello():", "print('hello')")
         assert score < 0.5
 
     def test_similar_texts(self):
-        score = text_similarity(
-            "甲方应在30日内支付货款",
-            "甲方应在30个工作日内支付货款",
+        score = code_similarity(
+            "def process_input(user_input):\n    return user_input",
+            "def process_input(input_data):\n    return input_data",
         )
         assert score > 0.7
 
     def test_empty_text(self):
-        assert text_similarity("", "任何文本") == 0.0
+        assert code_similarity("", "any code") == 0.0
 
 
-class TestFindSimilarClauses:
+class TestFindSimilarUnits:
     def test_find_similar(self):
-        target = "甲方应支付违约金"
-        candidates = ["乙方应支付违约金", "天气很好", "甲方应支付赔偿金"]
-        results = find_similar_clauses(target, candidates, threshold=0.5)
+        target = "def calculate_sum(a, b):\n    return a + b"
+        candidates = [
+            "def calculate_sum(x, y):\n    return x + y",
+            "print('hello')",
+            "def compute_sum(a, b):\n    return a + b",
+        ]
+        results = find_similar_units(target, candidates, threshold=0.5)
         assert len(results) > 0
-        assert results[0][0] in [0, 2]
 
 
 class TestTextPreprocessing:
     def test_clean_text(self):
-        result = clean_legal_text("  你好   世界  ")
-        assert result == "你好 世界"
+        result = clean_code_text("  def hello():   \n    pass  ")
+        lines = result.splitlines()
+        assert lines[0] == "def hello():"
+        assert lines[1] == "    pass"
 
-    def test_split_sentences(self):
-        sentences = split_sentences("第一句话。第二句话！第三句话？")
-        assert len(sentences) == 3
+    def test_split_code_blocks(self):
+        blocks = split_code_blocks("def a():\n    pass\n\nclass B:\n    pass")
+        assert len(blocks) == 2

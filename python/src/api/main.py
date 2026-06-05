@@ -1,8 +1,8 @@
 """
-FastAPI 接口 — 合同审查系统的REST API。
+FastAPI 接口 — 代码审查系统的REST API。
 
 提供以下接口：
-- POST /api/v1/review          文本审查
+- POST /api/v1/review          代码审查
 - POST /api/v1/review/upload   文件上传审查
 - GET  /api/v1/review/{id}     查询审查状态
 - POST /api/v1/review/{id}/feedback  提交人工审核
@@ -23,18 +23,18 @@ from pydantic import BaseModel, Field
 
 from ..pipeline.graph import create_review_pipeline
 from ..pipeline.state import (
-    ContractReviewState,
+    CodeReviewState,
     HumanFeedback,
     ReviewStatus,
-    Suggestion,
+    RefactorSuggestion,
 )
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="多Agent智能合同审查系统",
-    description="基于LangGraph的四Agent流水线合同审查API",
+    title="多Agent智能代码审查系统",
+    description="基于LangGraph的四Agent流水线代码审查API",
     version="1.0.0",
 )
 
@@ -56,17 +56,18 @@ UPLOAD_DIR.mkdir(exist_ok=True)
 # ── 请求/响应模型 ──────────────────────────────────────────
 
 class ReviewRequest(BaseModel):
-    text: str = Field(description="合同文本内容")
+    code: str = Field(description="代码文本内容")
+    language: str = Field(default="", description="编程语言（可选）")
     with_human_review: bool = Field(default=True, description="是否启用人工审核")
 
 
 class ReviewResponse(BaseModel):
     review_id: str
     status: str
-    contract_type: str = ""
-    clauses_count: int = 0
-    risk_summary: str = ""
-    overall_risk_level: str = ""
+    language: str = ""
+    code_units_count: int = 0
+    issue_summary: str = ""
+    overall_severity: str = ""
     overall_compliance: str = ""
     suggestions_count: int = 0
     needs_human_review: bool = False
@@ -82,13 +83,13 @@ class FeedbackRequest(BaseModel):
 class DetailedReviewResponse(BaseModel):
     review_id: str
     status: str
-    contract_type: str
-    clauses: list[dict]
-    risk_findings: list[dict]
-    risk_summary: str
-    overall_risk_level: str
-    compliance_findings: list[dict]
-    missing_clauses: list[str]
+    language: str
+    code_units: list[dict]
+    issue_findings: list[dict]
+    issue_summary: str
+    overall_severity: str
+    standard_findings: list[dict]
+    missing_standards: list[str]
     overall_compliance: str
     suggestions: list[dict]
     version_diff: str
@@ -100,14 +101,14 @@ class DetailedReviewResponse(BaseModel):
 
 @app.get("/api/v1/health")
 async def health_check():
-    return {"status": "healthy", "service": "contract-review", "version": "1.0.0"}
+    return {"status": "healthy", "service": "code-review", "version": "1.0.0"}
 
 
 @app.post("/api/v1/review", response_model=ReviewResponse)
 async def create_review(request: ReviewRequest):
-    """提交合同文本进行审查。"""
-    if not request.text.strip():
-        raise HTTPException(status_code=400, detail="合同文本不能为空")
+    """提交代码进行审查。"""
+    if not request.code.strip():
+        raise HTTPException(status_code=400, detail="代码文本不能为空")
 
     pipeline = create_review_pipeline(
         with_human_review=request.with_human_review,
@@ -115,26 +116,27 @@ async def create_review(request: ReviewRequest):
     )
 
     review_id = str(uuid.uuid4())
-    initial_state = ContractReviewState(
+    initial_state = CodeReviewState(
         review_id=review_id,
-        raw_text=request.text,
+        raw_code=request.code,
+        language=request.language,
         status=ReviewStatus.IN_PROGRESS,
     )
 
     try:
         config = {"configurable": {"thread_id": review_id}}
         result = await pipeline.ainvoke(initial_state.model_dump(), config=config)
-        state = ContractReviewState(**result)
+        state = CodeReviewState(**result)
 
         review_store[review_id] = state.model_dump()
 
         return ReviewResponse(
             review_id=review_id,
             status=state.status.value,
-            contract_type=state.contract_type,
-            clauses_count=len(state.clauses),
-            risk_summary=state.risk_summary,
-            overall_risk_level=state.overall_risk_level.value,
+            language=state.language,
+            code_units_count=len(state.code_units),
+            issue_summary=state.issue_summary,
+            overall_severity=state.overall_severity.value,
             overall_compliance=state.overall_compliance.value,
             suggestions_count=len(state.suggestions),
             needs_human_review=state.needs_human_review,
@@ -148,14 +150,16 @@ async def create_review(request: ReviewRequest):
 @app.post("/api/v1/review/upload", response_model=ReviewResponse)
 async def upload_review(
     file: UploadFile = File(...),
+    language: str = "",
     with_human_review: bool = True,
 ):
-    """上传合同文件进行审查（支持PDF/DOCX/TXT）。"""
+    """上传代码文件进行审查（支持Python/JS/Java/Go/TS等）。"""
     if not file.filename:
         raise HTTPException(status_code=400, detail="文件名不能为空")
 
     ext = Path(file.filename).suffix.lower()
-    if ext not in {".pdf", ".docx", ".doc", ".txt"}:
+    supported_ext = {".py", ".js", ".ts", ".java", ".go", ".cpp", ".c", ".cs", ".rb", ".php", ".rs", ".swift", ".txt"}
+    if ext not in supported_ext:
         raise HTTPException(status_code=400, detail=f"不支持的文件格式: {ext}")
 
     file_id = str(uuid.uuid4())
@@ -169,25 +173,26 @@ async def upload_review(
     )
 
     review_id = str(uuid.uuid4())
-    initial_state = ContractReviewState(
+    initial_state = CodeReviewState(
         review_id=review_id,
-        document_path=str(file_path),
+        raw_code=content.decode("utf-8", errors="replace"),
+        language=language if language else ext[1:],
         status=ReviewStatus.IN_PROGRESS,
     )
 
     try:
         config = {"configurable": {"thread_id": review_id}}
         result = await pipeline.ainvoke(initial_state.model_dump(), config=config)
-        state = ContractReviewState(**result)
+        state = CodeReviewState(**result)
         review_store[review_id] = state.model_dump()
 
         return ReviewResponse(
             review_id=review_id,
             status=state.status.value,
-            contract_type=state.contract_type,
-            clauses_count=len(state.clauses),
-            risk_summary=state.risk_summary,
-            overall_risk_level=state.overall_risk_level.value,
+            language=state.language,
+            code_units_count=len(state.code_units),
+            issue_summary=state.issue_summary,
+            overall_severity=state.overall_severity.value,
             overall_compliance=state.overall_compliance.value,
             suggestions_count=len(state.suggestions),
             needs_human_review=state.needs_human_review,
@@ -205,17 +210,17 @@ async def get_review(review_id: str):
     if not data:
         raise HTTPException(status_code=404, detail="审查记录不存在")
 
-    state = ContractReviewState(**data)
+    state = CodeReviewState(**data)
     return DetailedReviewResponse(
         review_id=state.review_id,
         status=state.status.value,
-        contract_type=state.contract_type,
-        clauses=[c.model_dump() for c in state.clauses],
-        risk_findings=[r.model_dump() for r in state.risk_findings],
-        risk_summary=state.risk_summary,
-        overall_risk_level=state.overall_risk_level.value,
-        compliance_findings=[c.model_dump() for c in state.compliance_findings],
-        missing_clauses=state.missing_clauses,
+        language=state.language,
+        code_units=[c.model_dump() for c in state.code_units],
+        issue_findings=[r.model_dump() for r in state.issue_findings],
+        issue_summary=state.issue_summary,
+        overall_severity=state.overall_severity.value,
+        standard_findings=[c.model_dump() for c in state.standard_findings],
+        missing_standards=state.missing_standards,
         overall_compliance=state.overall_compliance.value,
         suggestions=[s.model_dump() for s in state.suggestions],
         version_diff=state.version_diff,
@@ -231,7 +236,7 @@ async def submit_feedback(review_id: str, request: FeedbackRequest):
     if not data:
         raise HTTPException(status_code=404, detail="审查记录不存在")
 
-    state = ContractReviewState(**data)
+    state = CodeReviewState(**data)
     state.human_feedback = HumanFeedback(
         reviewer=request.reviewer,
         decision=request.decision,

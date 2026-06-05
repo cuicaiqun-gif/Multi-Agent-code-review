@@ -6,7 +6,7 @@ LangGraph流水线编排 — 四Agent流水线 + 人机协同。
 2. 四个Agent节点顺序执行
 3. 人机协同通过interrupt实现
 4. 支持checkpoint持久化，可从任意步骤恢复
-5. 条件路由：根据风险等级决定是否需要人工审核
+5. 条件路由：根据问题严重等级决定是否需要人工审核
 
 面试亮点：
 - LangGraph StateGraph vs MessageGraph 的区别
@@ -23,23 +23,23 @@ from typing import Literal
 from langgraph.graph import END, StateGraph
 from langgraph.checkpoint.memory import MemorySaver
 
-from ..agents.clause_extraction import ClauseExtractionAgent
-from ..agents.risk_identification import RiskIdentificationAgent
-from ..agents.compliance_check import ComplianceCheckAgent
-from ..agents.suggestion import SuggestionAgent
-from .state import ContractReviewState, ReviewStatus, RiskLevel
+from ..agents.structure_extraction import StructureExtractionAgent
+from ..agents.issue_detection import IssueDetectionAgent
+from ..agents.standard_check import StandardCheckAgent
+from ..agents.refactor_suggestion import RefactorSuggestionAgent
+from .state import CodeReviewState, ReviewStatus, IssueSeverity
 
 logger = logging.getLogger(__name__)
 
 
-def should_human_review(state: ContractReviewState) -> Literal["human_review", "complete"]:
+def should_human_review(state: CodeReviewState) -> Literal["human_review", "complete"]:
     """条件路由：判断是否需要人工审核。"""
     if state.needs_human_review:
         return "human_review"
     return "complete"
 
 
-def human_review_node(state: ContractReviewState) -> dict:
+def human_review_node(state: CodeReviewState) -> dict:
     """
     人机协同节点 — 暂停流水线等待人工审核。
 
@@ -52,7 +52,7 @@ def human_review_node(state: ContractReviewState) -> dict:
     }
 
 
-def process_human_feedback(state: ContractReviewState) -> dict:
+def process_human_feedback(state: CodeReviewState) -> dict:
     """处理人工反馈后的后续逻辑。"""
     feedback = state.human_feedback
     if feedback is None:
@@ -71,14 +71,14 @@ def process_human_feedback(state: ContractReviewState) -> dict:
         return {"status": ReviewStatus.COMPLETED}
 
 
-def complete_node(state: ContractReviewState) -> dict:
+def complete_node(state: CodeReviewState) -> dict:
     """流水线完成节点。"""
     logger.info(
-        "审查完成 review_id=%s 条款=%d 风险=%d 合规=%d 建议=%d",
+        "审查完成 review_id=%s 代码单元=%d 问题=%d 规范=%d 建议=%d",
         state.review_id,
-        len(state.clauses),
-        len(state.risk_findings),
-        len(state.compliance_findings),
+        len(state.code_units),
+        len(state.issue_findings),
+        len(state.standard_findings),
         len(state.suggestions),
     )
     return {"status": ReviewStatus.COMPLETED}
@@ -86,11 +86,11 @@ def complete_node(state: ContractReviewState) -> dict:
 
 def build_review_graph(with_human_review: bool = True) -> StateGraph:
     """
-    构建合同审查流水线的LangGraph有向图。
+    构建代码审查流水线的LangGraph有向图。
 
     流程：
-    clause_extraction → risk_identification → compliance_check
-        → suggestion → [human_review | complete] → END
+    structure_extraction → issue_detection → standard_check
+        → refactor_suggestion → [human_review | complete] → END
 
     Args:
         with_human_review: 是否启用人机协同节点
@@ -99,31 +99,31 @@ def build_review_graph(with_human_review: bool = True) -> StateGraph:
         编译后的StateGraph
     """
 
-    clause_agent = ClauseExtractionAgent()
-    risk_agent = RiskIdentificationAgent()
-    compliance_agent = ComplianceCheckAgent()
-    suggestion_agent = SuggestionAgent()
+    structure_agent = StructureExtractionAgent()
+    issue_agent = IssueDetectionAgent()
+    standard_agent = StandardCheckAgent()
+    refactor_agent = RefactorSuggestionAgent()
 
-    graph = StateGraph(ContractReviewState)
+    graph = StateGraph(CodeReviewState)
 
-    graph.add_node("clause_extraction", clause_agent)
-    graph.add_node("risk_identification", risk_agent)
-    graph.add_node("compliance_check", compliance_agent)
-    graph.add_node("suggestion", suggestion_agent)
+    graph.add_node("structure_extraction", structure_agent)
+    graph.add_node("issue_detection", issue_agent)
+    graph.add_node("standard_check", standard_agent)
+    graph.add_node("refactor_suggestion", refactor_agent)
     graph.add_node("complete", complete_node)
 
     if with_human_review:
         graph.add_node("human_review", human_review_node)
         graph.add_node("process_feedback", process_human_feedback)
 
-    graph.set_entry_point("clause_extraction")
-    graph.add_edge("clause_extraction", "risk_identification")
-    graph.add_edge("risk_identification", "compliance_check")
-    graph.add_edge("compliance_check", "suggestion")
+    graph.set_entry_point("structure_extraction")
+    graph.add_edge("structure_extraction", "issue_detection")
+    graph.add_edge("issue_detection", "standard_check")
+    graph.add_edge("standard_check", "refactor_suggestion")
 
     if with_human_review:
         graph.add_conditional_edges(
-            "suggestion",
+            "refactor_suggestion",
             should_human_review,
             {
                 "human_review": "human_review",
@@ -133,7 +133,7 @@ def build_review_graph(with_human_review: bool = True) -> StateGraph:
         graph.add_edge("human_review", "process_feedback")
         graph.add_edge("process_feedback", "complete")
     else:
-        graph.add_edge("suggestion", "complete")
+        graph.add_edge("refactor_suggestion", "complete")
 
     graph.add_edge("complete", END)
 
@@ -145,7 +145,7 @@ def create_review_pipeline(
     with_checkpointing: bool = True,
 ):
     """
-    创建完整的审查流水线（含checkpoint持久化）。
+    创建完整的代码审查流水线（含checkpoint持久化）。
 
     Args:
         with_human_review: 是否启用人机协同
@@ -164,16 +164,16 @@ def create_review_pipeline(
 
 
 async def run_review(
-    raw_text: str = "",
-    document_path: str = "",
+    raw_code: str = "",
+    language: str = "",
     with_human_review: bool = True,
-) -> ContractReviewState:
+) -> CodeReviewState:
     """
-    执行合同审查流水线。
+    执行代码审查流水线。
 
     Args:
-        raw_text: 合同原始文本
-        document_path: 合同文档路径
+        raw_code: 代码原始文本
+        language: 编程语言
         with_human_review: 是否启用人工审核
     """
     pipeline = create_review_pipeline(
@@ -181,13 +181,13 @@ async def run_review(
         with_checkpointing=False,
     )
 
-    initial_state = ContractReviewState(
-        raw_text=raw_text,
-        document_path=document_path,
+    initial_state = CodeReviewState(
+        raw_code=raw_code,
+        language=language,
         status=ReviewStatus.IN_PROGRESS,
     )
 
     config = {"configurable": {"thread_id": initial_state.review_id}}
     result = await pipeline.ainvoke(initial_state.model_dump(), config=config)
 
-    return ContractReviewState(**result)
+    return CodeReviewState(**result)

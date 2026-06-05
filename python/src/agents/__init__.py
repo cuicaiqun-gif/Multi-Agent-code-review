@@ -1,11 +1,11 @@
-from .clause_extraction import ClauseExtractionAgent
-from .risk_identification import RiskIdentificationAgent
-from .compliance_check import ComplianceCheckAgent
-from .suggestion import SuggestionAgent
+from .issue_detection import IssueDetectionAgent
+from .refactor_suggestion import RefactorSuggestionAgent
+from .standard_check import StandardCheckAgent
+from .structure_extraction import StructureExtractionAgent
 
 __all__ = [
-    "ClauseExtractionAgent",
-    "RiskIdentificationAgent",
-    "ComplianceCheckAgent",
-    "SuggestionAgent",
+    "IssueDetectionAgent",
+    "RefactorSuggestionAgent",
+    "StandardCheckAgent",
+    "StructureExtractionAgent",
 ]
